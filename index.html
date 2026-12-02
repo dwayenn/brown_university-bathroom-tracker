@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bathroom Tracker</title>
+  <style>
+    body {
+      font-family: -apple-system, sans-serif;
+      background: #111;
+      color: white;
+      text-align: center;
+      padding: 20px;
+    }
+    #rooms {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      justify-content: center;
+    }
+    .card {
+      width: 220px;
+      padding: 24px;
+      border-radius: 20px;
+      background: #c0392b; /* red by default = occupied */
+    }
+    .card h2 { margin: 0 0 8px; }
+    .card p { font-size: 28px; font-weight: bold; margin: 0; }
+    .vacant { background: #27ae60; }    /* green */
+    .held-open { background: #e1a100; } /* yellow */
+    #updated { color: #888; margin-top: 24px; }
+  </style>
+</head>
+<body>
+  <h1>Bathroom Tracker</h1>
+  <div id="rooms">Loading...</div>
+  <p id="updated"></p>
+
+  <script>
+    const API_URL = "https://script.google.com/macros/s/AKfycbwnCYxi4MS-oaYcjqsbf8JDC1YCS9-rg6sC7b5xQ1MQpZWIZ1fEcNpuqEZ_NOmdcILUIQ/exec";
+
+    async function loadRooms() {
+      try {
+        const res = await fetch(API_URL);   // ask the API for the data
+        const rooms = await res.json();     // turn the JSON text into a list
+
+        const box = document.getElementById("rooms");
+        box.innerHTML = "";                 // clear the old cards
+
+        for (const r of rooms) {
+          const status = String(r.status);
+          const card = document.createElement("div");
+          card.className = "card " + status.toLowerCase().replace(" ", "-");
+          card.innerHTML = `<h2>${r.room}</h2><p>${status}</p>`;
+          box.appendChild(card);
+        }
+
+        document.getElementById("updated").textContent =
+          "Last checked " + new Date().toLocaleTimeString();
+      } catch (err) {
+        document.getElementById("updated").textContent = "Can't reach the tracker right now";
+      }
+    }
+
+    loadRooms();                    // run once when the page opens
+    setInterval(loadRooms, 5000);   // then every 5 seconds
+  </script>
+</body>
+</html>
