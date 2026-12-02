@@ -66,11 +66,19 @@ LED goes on GPIO 4 through a 220Ω resistor.
 * **Google Sheets** as the database
 * **HTML, CSS and JavaScript** for the live dashboard, hosted on GitHub Pages
 
+## What's in here
+
+| File | What it does |
+|---|---|
+| `bathroom_tracker.ino` | ESP32 code: sensor, state machine and WiFi |
+| `apps_script.gs` | The API that sits on top of the Google Sheet |
+| `index.html` | The live dashboard |
+
 ## Running it yourself
 
 1. Make a Google Sheet with a tab called `rooms` and the columns `room`, `crit_dist`, `status`, `last_updated`.
-2. Add the Apps Script, then deploy it as a web app with access set to **Anyone**.
-3. Put your WiFi info, API URL and room name at the top of the Arduino code and upload it to the ESP32.
+2. Paste `apps_script.gs` into Extensions > Apps Script, then deploy it as a web app with access set to **Anyone**.
+3. Put your WiFi info, API URL and room name at the top of `bathroom_tracker.ino` and upload it to the ESP32.
 4. Paste the API URL into `index.html` and open it.
 
 ## What I learned
