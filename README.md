@@ -4,6 +4,17 @@ A little bear that sits on a bathroom door and tells you if it's free before you
 
 **Live site:** [dwayenn.github.io/brown_university-bathroom-tracker](https://dwayenn.github.io/brown_university-bathroom-tracker)
 
+**Stack:** ESP32 (Arduino C++) · Google Apps Script · Google Sheets · HTML/CSS/JS on GitHub Pages
+
+## See it
+
+<!-- TODO: drop real photos in a media/ folder and swap these in -->
+<!-- ![the bear on a door](media/bear-on-door.jpg) -->
+<!-- ![the dashboard on a phone](media/dashboard.png) -->
+<!-- ![door opening and the card flipping red](media/demo.gif) -->
+
+_Photos and a demo gif coming soon._
+
 ## Why I built this
 
 I've spent way too much time walking to a bathroom, knocking, waiting, and then walking to another floor. Shared bathrooms in dorms are basically a guessing game. So the idea was simple: what if you could just check your phone first?
@@ -40,7 +51,7 @@ So I rebuilt it as a **state machine**:
 A few other things that make it reliable:
 * **No hard coded pauses.** It checks the sensor every 60ms using `millis()` instead of `delay()`, so it never freezes.
 * **Debouncing.** The door only counts as opened or closed after 3 readings in a row agree, so one bad reading doesn't flip the status.
-* **Per room calibration.** Every door is different, so each room has its own critical distance stored in the sheet.
+* **Per room calibration.** Every door is different, so the critical distance (`CRIT_DIST`) is set per board in `bathroom_tracker.ino`. The sheet has a `crit_dist` column ready for it, but the firmware doesn't read it from there yet.
 
 ## Hardware
 
@@ -88,10 +99,23 @@ LED goes on GPIO 4 through a 220Ω resistor.
 * Connecting hardware to the cloud and building a full pipeline from a sensor to a phone screen
 * Debugging across hardware, firmware and web all at once
 
+## Status
+
+**Working now**
+* One tracker running end to end: sensor → ESP32 → sheet → live site
+* State machine with debouncing and held open detection
+* Live dashboard that refreshes every 5 seconds
+
+**Known limits**
+* It can't tell someone opening the door without going in
+* The API is public, so anyone with the URL can change a status
+* Calibration lives in the code, not the sheet
+
 ## What's next
 
 * **Telling people apart from the door.** Right now if someone opens the door and doesn't go in, it thinks they did. A second sensor inside could fix that.
 * **Locking down the API** so only the trackers can update the sheet.
+* **Reading `crit_dist` from the sheet** so a room can be recalibrated without reflashing the board.
 * **Battery life**, using the ESP32's deep sleep between checks.
 * **Rolling it out** to every bathroom on a floor so you can see them all at once.
 
