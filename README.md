@@ -121,6 +121,6 @@ LED goes on GPIO 4 through a 220Ω resistor.
 
 ## Credits
 
-Everything in this repo (the electronics, firmware, API and website) was built by me, Dwayne Edwards. The bear enclosure was designed by my teammate as part of our ENGN 0030 group project.
+Everything in this repo (the electronics, firmware, API and website) was built by me, Dwayne Edwards. I also designed the bear enclosure in CAD and 3D printed it. This was an ENGN 0030 group project, and my teammates painted the final bear and helped test the breadboard prototype.
 
 Built with help from Claude (Anthropic) for parts of the code and debugging.
